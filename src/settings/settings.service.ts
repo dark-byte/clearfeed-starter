@@ -47,6 +47,14 @@ export class SettingsService {
       throw new BadRequestException('Setting name is required');
     }
 
+    if (
+      payload.dataType !== undefined &&
+      payload.dataType !== setting.dataType &&
+      payload.value === undefined
+    ) {
+      throw new BadRequestException('value is required when changing dataType');
+    }
+
     const resolvedDataType = payload.dataType ?? setting.dataType;
     const resolvedAccountId = payload.accountId ?? setting.accountId;
     const resolvedValueInput =

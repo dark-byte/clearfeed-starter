@@ -4,6 +4,7 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { timingSafeEqual } from 'crypto';
 
 @Injectable()
 export class BasicAuthGuard implements CanActivate {
@@ -44,7 +45,13 @@ export class BasicAuthGuard implements CanActivate {
     const username = decoded.slice(0, separatorIndex);
     const password = decoded.slice(separatorIndex + 1);
 
-    if (username !== expectedUsername || password !== expectedPassword) {
+    const match =
+      Buffer.byteLength(username) === Buffer.byteLength(expectedUsername) &&
+      Buffer.byteLength(password) === Buffer.byteLength(expectedPassword) &&
+      timingSafeEqual(Buffer.from(username), Buffer.from(expectedUsername)) &&
+      timingSafeEqual(Buffer.from(password), Buffer.from(expectedPassword));
+
+    if (!match) {
       response.setHeader('WWW-Authenticate', 'Basic realm="API"');
       throw new UnauthorizedException('Invalid credentials');
     }

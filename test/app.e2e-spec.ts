@@ -85,24 +85,33 @@ describe('APIs (e2e)', () => {
 
     return request(httpServer)
       .post('/accounts')
-      .set('Authorization', authHeader)
       .send({ name: SEEDED_ACCOUNT.name })
       .expect(201)
       .expect(SEEDED_ACCOUNT);
   });
 
-  it('returns 401 for missing auth credentials', () => {
+  it('returns 401 for missing auth credentials on settings', () => {
     return request(httpServer)
-      .post('/accounts')
-      .send({ name: 'Acme Corp' })
+      .post('/settings')
+      .send({
+        name: 'timezone',
+        dataType: SettingDataType.STRING,
+        accountId: 1,
+        value: 'UTC',
+      })
       .expect(401);
   });
 
-  it('returns 401 for invalid auth credentials', () => {
+  it('returns 401 for invalid auth credentials on settings', () => {
     return request(httpServer)
-      .post('/accounts')
+      .post('/settings')
       .set('Authorization', invalidAuthHeader)
-      .send({ name: 'Acme Corp' })
+      .send({
+        name: 'timezone',
+        dataType: SettingDataType.STRING,
+        accountId: 1,
+        value: 'UTC',
+      })
       .expect(401);
   });
 

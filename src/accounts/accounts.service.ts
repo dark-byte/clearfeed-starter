@@ -4,6 +4,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
+import { UniqueConstraintError } from 'sequelize';
 import { Account } from '../sequelize/models/account.model';
 import { CreateAccountDto } from './dto/create-account.dto';
 
@@ -20,14 +21,13 @@ export class AccountsService {
       throw new BadRequestException('Account name is required');
     }
 
-    const existingAccount = await this.accountModel.findOne({
-      where: { name },
-    });
-
-    if (existingAccount) {
-      throw new ConflictException('Account with this name already exists');
+    try {
+      return await this.accountModel.create({ name });
+    } catch (error) {
+      if (error instanceof UniqueConstraintError) {
+        throw new ConflictException('Account with this name already exists');
+      }
+      throw error;
     }
-
-    return this.accountModel.create({ name });
   }
 }

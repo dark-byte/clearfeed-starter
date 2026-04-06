@@ -6,13 +6,16 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
+import { BasicAuthGuard } from '../common/guards/basic-auth.guard';
 import { Setting } from '../sequelize/models/setting.model';
 import { CreateSettingDto } from './dto/create-setting.dto';
 import { UpdateSettingDto } from './dto/update-setting.dto';
 import { SettingsService } from './settings.service';
 
 @Controller('settings')
+@UseGuards(BasicAuthGuard)
 export class SettingsController {
   constructor(private readonly settingsService: SettingsService) {}
 

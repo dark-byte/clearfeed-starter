@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import { Module, type ModuleMetadata } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
 import {
   SequelizeModule,
@@ -11,7 +10,6 @@ import { SettingsModule } from './settings/settings.module';
 import config from './sequelize/config';
 import { Account } from './sequelize/models/account.model';
 import { Setting } from './sequelize/models/setting.model';
-import { BasicAuthGuard } from './common/guards/basic-auth.guard';
 
 const nodeEnv = process.env.NODE_ENV;
 const sequelizeEnv =
@@ -34,11 +32,5 @@ const appImports: NonNullable<ModuleMetadata['imports']> = [
 @Module({
   imports: appImports,
   controllers: [],
-  providers: [
-    {
-      provide: APP_GUARD,
-      useClass: BasicAuthGuard,
-    },
-  ],
 })
 export class AppModule {}
