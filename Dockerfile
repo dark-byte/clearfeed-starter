@@ -13,7 +13,8 @@ FROM node:20-alpine AS runtime
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev \
+  && npm install sequelize-cli@^6.6.5 --no-save
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/.sequelizerc ./.sequelizerc

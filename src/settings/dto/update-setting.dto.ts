@@ -6,6 +6,7 @@ import {
   IsOptional,
   IsString,
   Min,
+  ValidateIf,
 } from 'class-validator';
 import { SettingDataType } from '../../sequelize/models/setting.model';
 
@@ -24,7 +25,7 @@ export class UpdateSettingDto {
   @Min(1)
   accountId?: number;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsDefined()
   value?: unknown;
 }

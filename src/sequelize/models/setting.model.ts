@@ -1,3 +1,4 @@
+import { Op } from 'sequelize';
 import {
   AutoIncrement,
   BelongsTo,
@@ -25,6 +26,16 @@ export enum SettingDataType {
   timestamps: true,
   paranoid: true,
   underscored: true,
+  indexes: [
+    {
+      unique: true,
+      name: 'settings_name_account_id_unique',
+      fields: ['name', 'account_id'],
+      where: {
+        deleted_at: { [Op.is]: null },
+      },
+    },
+  ],
 })
 export class Setting extends Model<Setting> {
   @PrimaryKey

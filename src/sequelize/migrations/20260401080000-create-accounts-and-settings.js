@@ -71,6 +71,17 @@ module.exports = {
         type: Sequelize.DATE,
       },
     });
+
+    // One logical setting per (name, account). Exclude soft-deleted rows so a name can be reused after delete.
+    await queryInterface.addIndex('settings', ['name', 'account_id'], {
+      unique: true,
+      name: 'settings_name_account_id_unique',
+      where: {
+        deleted_at: {
+          [Sequelize.Op.is]: null,
+        },
+      },
+    });
   },
 
   async down(queryInterface) {
